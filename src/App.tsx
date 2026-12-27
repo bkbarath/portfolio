@@ -1,4 +1,12 @@
-import { AppBar, BottomBar } from "./components/molecules/common";
+import { MotionConfig } from "motion/react";
+import {
+  Backdrop,
+  BottomBar,
+  Footer,
+  Masthead,
+  ScrollProgress,
+  TourGuide,
+} from "./components/molecules/common";
 import {
   ContactSection,
   ExperienceSection,
@@ -9,28 +17,25 @@ import {
 
 function App() {
   return (
-    <main className="bg-secondary-background h-full">
-      {/* app bar component */}
-      <AppBar />
+    // Honour the OS "reduce motion" setting for every animation.
+    <MotionConfig reducedMotion="user">
+      <Backdrop />
+      <ScrollProgress />
+      <Masthead />
 
-      {/* body of content */}
-      <HeroSection />
+      {/* Desktop: leave room for the right-side nav rail. */}
+      <main className="relative overflow-x-clip lg:pr-8">
+        <HeroSection />
+        <SkillSection />
+        <ExperienceSection />
+        <ProjectSection />
+        <ContactSection />
+      </main>
 
-      {/* Skill Container */}
-      <SkillSection />
-
-      {/* Experience Container */}
-      <ExperienceSection />
-
-      {/* Project Container */}
-      <ProjectSection />
-
-      {/* Experience Container */}
-      <ContactSection />
-
-      {/* Bottom navigation */}
+      <Footer />
       <BottomBar />
-    </main>
+      <TourGuide />
+    </MotionConfig>
   );
 }
 

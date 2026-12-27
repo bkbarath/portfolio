@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Vercel
+.vercel
+
+# Local env (resume link etc.)
+.env
+.env.*
+!.env.example

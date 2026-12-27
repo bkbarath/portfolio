@@ -5,33 +5,24 @@ export const formatDateAsDDMMYYYY = (date: Date): string => {
     : "";
 };
 
-// function to get date is present or dd-mm-yyyy
-export const getDateAsDDMMYYYYOrPresent = (date: Date): string => {
-  if (date.getDate() === new Date().getDate()) return "Present";
+/** "Nov 2025", or "Present" when the date is missing (an ongoing role). */
+export const formatMonthYearOrPresent = (date?: Date): string =>
+  date
+    ? date.toLocaleDateString("en-US", { month: "short", year: "numeric" })
+    : "Present";
 
-  return date.toISOString().split("T")[0]?.split("-").reverse().join("-");
-};
-
-export const getDifference = (from: Date, to: Date) => {
-  let year = to.getFullYear() - from.getFullYear();
-  let month = to.getMonth() - from.getMonth();
-  let day = to.getDate() - from.getDate();
-
-  if (day < 0) {
-    month -= 1;
-    const prevMonth = new Date(to.getFullYear(), to.getMonth(), 0);
-    day += prevMonth.getDate();
-  }
-
-  if (month < 0) {
-    year -= 1;
-    month += 12;
-  }
+/** Whole-month duration, e.g. "1 yr 4 mos". `to` defaults to today. */
+export const getDuration = (from: Date, to: Date = new Date()): string => {
+  // Count both the first and the last month, like a resume does.
+  const months =
+    (to.getFullYear() - from.getFullYear()) * 12 +
+    (to.getMonth() - from.getMonth()) +
+    1;
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
 
   const parts = [];
-  if (year > 0) parts.push(`${year} Year(s)`);
-  if (month > 0) parts.push(`${month} Month(s)`);
-  if (day > 0) parts.push(`${day} Day(s)`);
-
-  return parts.join(" ") || "0 Days"; // fallback for same day
+  if (years > 0) parts.push(`${years} yr${years > 1 ? "s" : ""}`);
+  if (rest > 0) parts.push(`${rest} mo${rest > 1 ? "s" : ""}`);
+  return parts.join(" ") || "1 mo";
 };

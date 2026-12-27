@@ -1,11 +1,11 @@
 import { Hero } from "../components/organisms";
 
-const HomeSection = () => {
+const HeroSection = () => {
   return (
-    <section id="hero" className="h-screen flex justify-center bg-secondary-background">
+    <section id="hero" className="relative">
       <Hero />
     </section>
   );
 };
 
-export default HomeSection;
+export default HeroSection;

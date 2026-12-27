@@ -2,7 +2,7 @@ import { Contact } from "../components/organisms";
 
 const ContactSection = () => {
   return (
-    <section id="contact" className="h-screen">
+    <section id="contact" className="relative">
       <Contact />
     </section>
   );

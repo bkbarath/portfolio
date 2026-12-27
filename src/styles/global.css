@@ -11,6 +11,10 @@
 
   html {
     scroll-behavior: smooth;
+    /* Paint the canvas too, so overscroll / rubber-band areas at the very
+       top and bottom match the site instead of flashing white. */
+    background-color: var(--color-secondary-background);
+    color-scheme: dark;
   }
 
   body {
@@ -18,13 +22,127 @@
     overflow-y: scroll;
     overflow-x: hidden;
     color: var(--color-primary-font);
-    /* cursor: url("/public/vite.svg"), auto; */
-    user-select: none;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--color-primary-orange);
+    color: var(--color-secondary-background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-orange);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Anchored sections land below the fixed app bar. */
+  section[id] {
+    scroll-margin-top: 0;
+  }
+
+  /* Hero background words: outlined, faint orange. */
+  .hero-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(250, 152, 44, 0.22);
+    letter-spacing: -0.02em;
+  }
+
+  /* Contact fill-in-the-blank fields. */
+  .contact-input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    color: var(--color-primary-orange);
+    border-bottom: 2px dashed rgba(155, 153, 153, 0.4);
+    padding: 0.1em 0.2em;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .contact-input::placeholder {
+    color: rgba(250, 152, 44, 0.28);
+  }
+  .contact-input:focus {
+    border-bottom-color: var(--color-primary-orange);
+    border-bottom-style: solid;
+  }
+
+  /* Infinite skills marquee. */
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .marquee {
+    animation: marquee 40s linear infinite;
+  }
+  .marquee:hover {
+    animation-play-state: paused;
+  }
+
+  /* TV static between channels. */
+  @keyframes tv-static {
+    0% {
+      background-position: 0 0;
+    }
+    25% {
+      background-position: -40px 30px;
+    }
+    50% {
+      background-position: 25px -45px;
+    }
+    75% {
+      background-position: -60px -15px;
+    }
+    100% {
+      background-position: 10px 50px;
+    }
+  }
+  .tv-static {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    animation: tv-static 0.18s steps(4) infinite;
+  }
+
+  /* Marching dashes on flowchart edges. */
+  @keyframes flow-dash {
+    to {
+      stroke-dashoffset: -28;
+    }
+  }
+  .flow-dash {
+    stroke-dasharray: 6 8;
+    animation: flow-dash 1.2s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .marquee,
+    .flow-dash {
+      animation: none;
+    }
   }
 
   /* Add this in index.css or global.css */
   .cursor-custom {
     cursor: url("/public/vite.svg"), auto;
+  }
+
+  /* No visible scrollbars anywhere: the top progress line shows position. */
+  html,
+  body,
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
   }
 
   .no-scrollbar::-webkit-scrollbar {

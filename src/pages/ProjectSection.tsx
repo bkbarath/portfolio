@@ -2,7 +2,7 @@ import { Projects } from "../components/organisms";
 
 const ProjectSection = () => {
   return (
-    <section id="project">
+    <section id="project" className="relative">
       <Projects />
     </section>
   );
